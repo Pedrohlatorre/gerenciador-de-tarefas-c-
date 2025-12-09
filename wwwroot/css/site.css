@@ -1,0 +1,639 @@
+/* IMPORTACAO FONTES */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url(reset.css);
+
+
+/* RESET MARGEM E PADDING */
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+
+
+/* ROOTS DE PADRONIZACAO DO SITE */
+:root {
+    --cor-background-principal: #134596;
+    --cor-background-secundaria: #0c2b5d;
+    --cor-background-terciaria: #081b3a;
+    --cor-background-4: #091c3a;
+    --cor-principal: #d8e7ff;
+    --cor-secundaria: #b6c3d8;
+    --cor-terciaria: #939dac;
+    --cor-4: #fffff;
+    --cor-botoes: #6ec1e4;
+    --cor-botoes-hover: #8fcce6;
+    --cor-brasil-verde: #009440;
+    --cor-brasil-amarelo: #ffcb00;
+    --cor-whatsapp: #27b64e;
+    --cor-degrade-verde-amarelo-azulNotus: linear-gradient(180deg, var(--cor-brasil-verde) 40%, var(--cor-principal) 65%);
+    --cor-degrade-azulnotus-azulclaro1: linear-gradient(150deg, var(--cor-principal) 45%, var(--cor-botoes) 135%);
+    --cor-degrade-azulnotus-azulclaro2: linear-gradient(120deg, var(--cor-principal) 35%, var(--cor-botoes) 70%);
+    --font-principal: "Roboto", sans-serif;
+    --font-secundaria: "Montserrat", sans-serif;
+}
+
+
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: var(--cor-background-terciaria);
+    font-family: var(--font-principal);
+    color: var(--cor-principal);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+    width: 100%;
+    background-color: var(--cor-background-secundaria);
+}
+
+
+
+/* HEADER */
+header {
+    height: 3rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+}
+
+header a {
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--cor-principal);
+}
+
+header a:hover {
+    color: var(--cor-secundaria);
+}
+/* /HEADER */
+
+
+
+/* MAIN */
+section {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.5rem 2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.container-column {
+    display: flex;
+    gap: 1rem;
+}
+
+.lista {
+    padding: 0.5rem 1rem 0.5rem 1rem;
+/*    min-height: 16rem;*/
+    height: 100%;
+    width: 14rem;
+    display: flex;
+    flex-direction: column;
+/*    justify-content: space-between;*/
+    background-color: var(--cor-background-terciaria);
+    border-radius: 0.5rem;
+    gap: 1rem;
+}
+
+.lista-cabecalho {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    gap: 2rem;
+}
+
+.container-adicionar-lista {
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-adicionar-lista-principal {
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--cor-botoes);
+}
+
+.titulo-adicionar-lista {
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--cor-botoes);
+}
+
+.btn-adicionar-lista {
+    padding: 0.25rem 0.5rem;
+    display: none;
+    flex-direction: column;
+    text-decoration: none;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--cor-botoes);
+}
+
+.btn-adicionar-cartao {
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--cor-botoes);
+}
+
+.btn-adicionar-cartao:hover {
+    background-color: var(--cor-botoes-hover);
+}
+
+.cartao {
+    /* Mantém suas configurações atuais */
+    padding: 0.5rem 0.5rem;
+    min-height: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Mudei para flex-start para o texto não ficar sambando */
+    background-color: var(--cor-background-secundaria);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--cor-principal);
+    cursor: pointer;
+    gap: 0.5rem;
+    /* NOVO: Trava de segurança */
+    max-height: 20rem; /* O cartão nunca passará desse tamanho */
+    overflow: hidden; /* Se algo passar, esconde */
+    position: relative; /* Ajuda no posicionamento */
+}
+
+.cartao:hover {
+    background-color: var(--cor-background-principal);
+}
+
+.cartao h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    
+    /* TÉCNICA DE LIMITAR LINHAS */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Máximo de 2 linhas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cartao-p {
+    font-size: 0.75rem;
+    color: var(--cor-terciaria); /* ou a cor de texto que preferir */
+    /* TÉCNICA DE LIMITAR LINHAS */
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Máximo de 4 linhas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cartao-p-situacao {
+    font-size: 0.5rem;
+}
+
+.cartao-div-situacao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cartao-datas-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.cartao-datas-container-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cartao-datas-container-sub-p {
+    display: flex;
+    font-size: 0.5rem;
+}
+
+.modal-fundo {
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--cor-background-terciaria), transparent 50%);
+    position: fixed;
+    z-index: 2;
+}
+
+.modal-card {
+    padding: 1rem 2rem;
+    height: 80%;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor-background-secundaria);
+    color: var(--cor-principal);
+    border-radius: 1.5rem;
+    gap: 1rem;
+}
+
+.modal-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.modal-card-header h3 {
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.modal-card-header a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--cor-principal);
+    cursor: pointer;
+}
+
+.modal-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-card-main-situacao {
+    display: flex;
+    gap: 1rem;
+}
+
+.modal-card-main-datas {
+    display: flex;
+    gap: 1rem;
+}
+
+.modal-card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-card-footer-descricao {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+/* /MAIN */
+/* FOOTER */
+footer {
+    height: 1.5rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--cor-secundaria);
+}
+
+footer div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+/* /FOOTER */
+
+
+
+/* GEMINI */
+/* --- Lógica do Tamanho Fixo e Checkbox Hack --- */
+
+/* 1. O Wrapper manda no tamanho (14rem) e impede de encolher */
+.wrapper-adicionar-lista {
+    width: 14rem;
+    min-width: 14rem; /* Garante que o scroll horizontal não esmague ele */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Esconde o checkbox real do navegador */
+.toggle-checkbox {
+    display: none;
+}
+
+/* 3. Estilo do Botão "+ Adicionar" (que na verdade é um Label) */
+.btn-adicionar-lista-principal {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.2); /* Translúcido */
+    color: white;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: left;
+    display: block; /* Garante que o label ocupe o espaço */
+    transition: background-color 0.2s;
+}
+
+    .btn-adicionar-lista-principal:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+/* 4. Estilo do Container do Formulário (Começa Escondido) */
+.container-adicionar-lista {
+    display: none; /* Segredo: começa invisível */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--cor-background-terciaria);
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid var(--cor-secundaria); /* Opcional: borda fina */
+}
+
+/* --- A MÁGICA DO CSS (Toggle) --- */
+
+/* Se o checkbox estiver marcado, ESCONDE o botão de abrir */
+.toggle-checkbox:checked + .btn-adicionar-lista-principal {
+    display: none;
+}
+
+/* Se o checkbox estiver marcado, MOSTRA o formulário */
+.toggle-checkbox:checked ~ .container-adicionar-lista {
+    display: flex;
+}
+
+/* --- Estilos internos do Formulário --- */
+
+.titulo-adicionar-lista {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 2px solid var(--cor-botoes);
+    border-radius: 0.25rem;
+    background-color: white;
+    color: black;
+    outline: none;
+}
+
+.linha-botoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.btn-salvar {
+    background-color: var(--cor-botoes);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+    .btn-salvar:hover {
+        background-color: var(--cor-botoes-hover);
+    }
+
+.btn-fechar {
+    cursor: pointer;
+    color: var(--cor-secundaria);
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+}
+
+    .btn-fechar:hover {
+        color: white;
+    }
+
+/* --- Lógica do Tamanho Fixo e Checkbox Hack --- */
+
+/* 1. O Wrapper manda no tamanho (14rem) e impede de encolher */
+.wrapper-adicionar-cartao {
+    width: 14rem;
+    min-width: 14rem; /* Garante que o scroll horizontal não esmague ele */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Esconde o checkbox real do navegador */
+.toggle-checkbox {
+    display: none;
+}
+
+/* 3. Estilo do Botão "+ Adicionar" (que na verdade é um Label) */
+.btn-adicionar-cartao-principal {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.2); /* Translúcido */
+    color: white;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: left;
+    display: block; /* Garante que o label ocupe o espaço */
+    transition: background-color 0.2s;
+}
+
+    .btn-adicionar-cartao-principal:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+/* 4. Estilo do Container do Formulário (Começa Escondido) */
+.container-adicionar-cartao {
+    display: none; /* Segredo: começa invisível */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--cor-background-terciaria);
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid var(--cor-secundaria); /* Opcional: borda fina */
+}
+
+/* --- A MÁGICA DO CSS (Toggle) --- */
+
+/* Se o checkbox estiver marcado, ESCONDE o botão de abrir */
+.toggle-checkbox:checked + .btn-adicionar-cartao-principal {
+    display: none;
+}
+
+/* Se o checkbox estiver marcado, MOSTRA o formulário */
+.toggle-checkbox:checked ~ .container-adicionar-cartao {
+    display: flex;
+}
+
+/* --- Estilos internos do Formulário --- */
+
+.titulo-adicionar-cartao {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 2px solid var(--cor-botoes);
+    border-radius: 0.25rem;
+    background-color: white;
+    color: black;
+    outline: none;
+}
+
+.linha-botoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.btn-salvar {
+    background-color: var(--cor-botoes);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+    .btn-salvar:hover {
+        background-color: var(--cor-botoes-hover);
+    }
+
+.btn-fechar {
+    cursor: pointer;
+    color: var(--cor-secundaria);
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+}
+
+    .btn-fechar:hover {
+        color: white;
+    }
+
+/* Inputs dentro do Modal */
+.input-titulo-modal {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--cor-principal);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    width: 100%;
+    padding: 5px;
+}
+
+    .input-titulo-modal:focus {
+        background-color: rgba(255,255,255,0.1);
+        border: 1px solid var(--cor-botoes);
+        outline: none;
+    }
+
+.campo-data {
+    display: flex;
+    flex-direction: column;
+    color: var(--cor-principal);
+}
+
+    .campo-data input {
+        background-color: rgba(0,0,0,0.2);
+        border: none;
+        color: white;
+        padding: 5px;
+        border-radius: 4px;
+    }
+
+.textarea-modal {
+    width: 100%;
+    background-color: rgba(0,0,0,0.2);
+    border: 1px solid transparent;
+    color: var(--cor-principal);
+    resize: none; /* Impede redimensionar */
+    padding: 10px;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+    .textarea-modal:focus {
+        background-color: rgba(255,255,255,0.1);
+        border-color: var(--cor-botoes);
+        outline: none;
+    }
+
+.select-modal {
+    background-color: rgba(0,0,0,0.2);
+    color: white;
+    border: none;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+    .select-modal option {
+        background-color: var(--cor-background-secundaria);
+        color: white;
+    }
+
+.btn-salvar-modal {
+    background-color: var(--cor-brasil-verde);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .btn-salvar-modal:hover {
+        filter: brightness(1.1);
+    }
+
+.btn-excluir {
+    background-color: transparent;
+    color: #ff4d4d; /* Vermelho claro */
+    text-decoration: underline;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+    .btn-excluir:hover {
+        color: red;
+    }
+/* /GEMINI */
+
+
+
+/* CHATGPT */
+
+/* /CHATGPT */

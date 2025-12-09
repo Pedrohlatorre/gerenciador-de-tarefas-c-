@@ -1,0 +1,205 @@
+﻿@model IEnumerable<GerenciadorDeTarefas.Models.List>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section>
+
+    <div class="container-column">
+
+        @foreach (var lista in Model)
+        {
+            <div class="lista">
+                <div class="lista-cabecalho">
+                    <h2>@lista.Titulo</h2>
+                    <p>@lista.Posicao</p>
+                </div>
+
+                @foreach (var cartao in lista.Cartoes)
+                {
+                    <a asp-action="Index" asp-route-idCartao="@cartao.Id" class="cartao">
+                        <h3>@cartao.Titulo</h3>
+                        <p class="cartao-p">@cartao.Descricao</p>
+                        <div class="cartao-datas-container">
+                            <div class="cartao-datas-container-sub">
+                                <p class="cartao-datas-container-sub-p">Data Inicial</p>
+                                @if (cartao.DataInicio != DateTime.MinValue)
+                                {
+                                    <p class="cartao-p">@cartao.DataInicio.ToString("dd/MM/yyyy")</p>
+                                }
+                                else
+                                {
+                                    <p class="cartao-p">-</p>
+                                }
+                            </div>
+                            <div class="cartao-datas-container-sub">
+                                <p class="cartao-datas-container-sub-p">Data Final</p>
+                                @if (cartao.DataFim != DateTime.MinValue)
+                                {
+                                    <p class="cartao-p">@cartao.DataFim.ToString("dd/MM/yyyy")</p>
+                                }
+                                else
+                                {
+                                    <p class="cartao-p">-</p>
+                                }
+                            </div>
+                        </div>
+                        <div class="cartao-div-situacao">
+                            <p class="cartao-p-situacao">Etiquetas:</p>
+                            @* <p class="cartao-p">@cartao.Etiquetas</p> *@
+                        </div>
+                    </a>
+                }
+
+                <div class="wrapper-adicionar-cartao">
+
+                    <input type="checkbox" id="toggle-cartao-@lista.Id" class="toggle-checkbox" />
+
+                    <label for="toggle-cartao-@lista.Id" class="btn-adicionar-cartao-principal">
+                        + Adicionar outro cartão
+                    </label>
+
+                    <div class="container-adicionar-cartao">
+                        <form asp-controller="Home" asp-action="CriarCartao" method="post">
+
+                            <input type="hidden" name="ListaId" value="@lista.Id" />
+
+                            <input class="titulo-adicionar-cartao" type="text" name="Titulo" placeholder="Título do cartão..." required />
+
+                            <div class="linha-botoes">
+                                <button class="btn-salvar" type="submit">Adicionar cartão</button>
+
+                                <label for="toggle-cartao-@lista.Id" class="btn-fechar">X</label>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        }
+
+        <div class="wrapper-adicionar-lista">
+
+            <input type="checkbox" id="toggle-lista" class="toggle-checkbox" />
+
+            <label for="toggle-lista" class="btn-adicionar-lista-principal">
+                + Adicionar outra lista
+            </label>
+
+            <div class="container-adicionar-lista">
+                <form asp-controller="Home" asp-action="CriarLista" method="post">
+
+                    <input class="titulo-adicionar-lista" type="text" name="Titulo" placeholder="Lista de..." required />
+
+                    <div class="linha-botoes">
+                        <button class="btn-salvar" type="submit">Adicionar Lista</button>
+
+                        <label for="toggle-lista" class="btn-fechar">X</label>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    @if (ViewBag.CartaoParaAbrir != null)
+    {
+        GerenciadorDeTarefas.Models.Card c = ViewBag.CartaoParaAbrir;
+        var todasListas = ViewBag.TodasAsListas as List<GerenciadorDeTarefas.Models.List>;
+
+        <div class="modal-fundo">
+            <div class="modal-card">
+
+                <form id="form-editar-principal" asp-controller="Home" asp-action="AtualizarCartao" method="post">
+                    <input type="hidden" name="Id" value="@c.Id" />
+                    <input type="hidden" name="Posicao" value="@c.Posicao" />
+                </form>
+
+                <div class="modal-card-header">
+                    <input type="text" name="Titulo" value="@c.Titulo" class="input-titulo-modal" required form="form-editar-principal" />
+
+                    <a asp-action="Index" class="btn-fechar-modal">X</a>
+                </div>
+
+                <div class="modal-card-main">
+
+                    <div class="modal-secao">
+                        <label>Etiquetas:</label>
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px;">
+                            @foreach (var tag in c.Etiquetas)
+                            {
+                                <div style="background-color: @tag.Cor; color: white; padding: 5px 10px; border-radius: 4px; display: flex; align-items: center; gap: 5px; font-size: 0.8rem;">
+                                    <span>@tag.Nome</span>
+
+                                    <form asp-action="RemoverEtiqueta" method="post" style="display: inline;">
+                                        <input type="hidden" name="idCartao" value="@c.Id" />
+                                        <input type="hidden" name="idEtiqueta" value="@tag.Id" />
+                                        <button type="submit" style="background: none; border: none; color: white; cursor: pointer; font-weight: bold;">x</button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+
+                        <form asp-action="AdicionarEtiqueta" method="post" style="background: rgba(0,0,0,0.05); padding: 10px; border-radius: 4px;">
+                            <input type="hidden" name="idCartao" value="@c.Id" />
+                            <div style="display: flex; gap: 5px;">
+                                <input type="text" name="nomeEtiqueta" placeholder="Nova etiqueta..." required style="flex: 1; padding: 5px;" />
+                                <input type="color" name="corEtiqueta" value="#009440" style="height: 30px; width: 30px; border: none; cursor: pointer;" />
+                                <button type="submit" style="padding: 0 10px; background-color: var(--cor-botoes); color: white; border: none; border-radius: 4px; cursor: pointer;">Add</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="modal-card-main-datas">
+                        <div class="campo-data">
+                            <label>Início:</label>
+                            <input type="date" name="DataInicio" value="@(c.DataInicio == DateTime.MinValue ? "" : c.DataInicio.ToString("yyyy-MM-dd"))" form="form-editar-principal" />
+                        </div>
+                        <div class="campo-data">
+                            <label>Entrega:</label>
+                            <input type="date" name="DataFim" value="@(c.DataFim == DateTime.MinValue ? "" : c.DataFim.ToString("yyyy-MM-dd"))" form="form-editar-principal" />
+                        </div>
+                    </div>
+
+                    <div class="modal-card-main-lista">
+                        <label>Em qual lista?</label>
+                        <select name="ListaId" class="select-modal" form="form-editar-principal">
+                            @if (todasListas != null)
+                            {
+                                foreach (var lista in todasListas)
+                                {
+                                    <option value="@lista.Id" selected="@(lista.Id == c.ListaId)">
+                                        @lista.Titulo
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-card-footer">
+                    <div class="modal-card-footer-descricao">
+                        <label>Descrição:</label>
+                        <textarea name="Descricao" rows="5" class="textarea-modal" placeholder="Adicione uma descrição..." form="form-editar-principal">@c.Descricao</textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 1rem;">
+
+                    <button type="submit" class="btn-salvar-modal" form="form-editar-principal">Salvar Alterações</button>
+
+                    <form asp-action="ExcluirCartao" method="post" onsubmit="return confirm('Tem certeza?');">
+                        <input type="hidden" name="id" value="@c.Id" />
+                        <button type="submit" class="btn-excluir">Excluir Cartão</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    }
+
+</section>
